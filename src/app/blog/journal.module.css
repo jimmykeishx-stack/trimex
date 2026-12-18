@@ -12,7 +12,7 @@
 .listing h2{font:400 clamp(2rem,4vw,3.4rem) Georgia,serif;letter-spacing:-.04em;margin:0 0 32px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{display:flex;flex-direction:column;overflow:hidden;background:white;border:1px solid #dfe8df;border-radius:14px}
-.cardImage{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e6ede4}
+.cardImage{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e6ede4}
 .cardBody{padding:25px;display:flex;flex:1;flex-direction:column}
 .date{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:#627b68}
 .card h3{font:400 1.6rem/1.16 Georgia,serif;letter-spacing:-.025em;margin:13px 0}
@@ -28,7 +28,7 @@
 .article h1{font-size:clamp(2.8rem,6vw,5.4rem);margin:15px 0 16px}
 .article .byline{margin:0 0 15px;font-size:16px}
 .dek{font-size:1.18rem;line-height:1.7;color:#52675a;margin:25px 0}
-.cover{display:block;width:100%;max-height:550px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:35px 0 45px;background:#e6ede4}
+.cover{display:block;width:100%;max-height:550px;aspect-ratio:16/9;object-fit:contain;border-radius:14px;margin:35px 0 45px;background:#e6ede4}
 .body{font-size:1.09rem;line-height:1.85;color:#253f2f;overflow-wrap:anywhere;white-space:pre-wrap}
 .author{display:flex;align-items:flex-start;gap:20px;border-top:1px solid #d5e0d6;margin-top:60px;padding-top:30px}
 .author img{width:72px;height:72px;object-fit:cover;border-radius:50%;flex:none}
