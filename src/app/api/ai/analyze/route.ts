@@ -81,9 +81,12 @@ export async function POST(request: Request) {
 
   // Fail closed if the shared, database-backed budget has not been installed.
   try {
+    // New Supabase secret keys are not JWTs and must not be sent as Bearer tokens.
+    const budgetHeaders: Record<string, string> = { apikey: serviceKey, "Content-Type": "application/json" };
+    if (!serviceKey.startsWith("sb_secret_")) budgetHeaders.Authorization = `Bearer ${serviceKey}`;
     const limit = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/consume_trimex_ai_budget`, {
       method: "POST", cache: "no-store", signal: AbortSignal.timeout(10000),
-      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" }, body: "{}",
+      headers: budgetHeaders, body: "{}",
     });
     if (!limit.ok) return reply({ error: "Trimex AI usage controls are unavailable. Please try again later." }, 503);
     if (await limit.json() !== true) return reply({ error: "Trimex AI has reached its current usage limit. Please try again later." }, 429);
