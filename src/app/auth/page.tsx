@@ -41,7 +41,7 @@ export default function AuthPage() {
       const { error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { full_name: form.get("fullName"), phone: form.get("phone"), location: form.get("location"), role } },
+        options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: form.get("fullName"), phone: form.get("phone"), location: form.get("location"), role } },
       });
       setMessage(error ? error.message : "Account created. Check your email to confirm your address, then sign in.");
     }
