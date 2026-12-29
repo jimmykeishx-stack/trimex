@@ -15,8 +15,9 @@ export default function FarmerDashboard() {
     async function loadProfile() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user || !active) return;
-      const { data: profile } = await supabase.from("profiles").select("full_name,location").eq("id", user.id).maybeSingle();
+      const { data: profile } = await supabase.from("profiles").select("full_name,location,onboarding_status").eq("id", user.id).maybeSingle();
       if (!active) return;
+      if (profile?.onboarding_status && profile.onboarding_status !== "COMPLETED") { window.location.replace("/farmer/onboarding"); return; }
       if (profile?.full_name) setName(profile.full_name.split(" ")[0]);
       if (profile?.location) setLocation(profile.location);
     }
