@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 type Mode = "login" | "register";
@@ -20,6 +20,13 @@ export default function AuthPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Confirmation emails include ?mode=login so users return to the sign-in form.
+  // Read it after hydration to avoid a server/client render mismatch.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "login") setMode("login");
+  }, []);
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -38,10 +45,11 @@ export default function AuthPage() {
         window.location.href = dashboardForRole[roleFromProfile] ?? "/account";
       }
     } else {
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://trimex.co.ke";
       const { error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: form.get("fullName"), phone: form.get("phone"), location: form.get("location"), role } },
+        options: { emailRedirectTo: `${siteUrl}/auth?mode=login`, data: { full_name: form.get("fullName"), phone: form.get("phone"), location: form.get("location"), role } },
       });
       setMessage(error ? error.message : "Account created. Check your email to confirm your address, then sign in.");
     }
