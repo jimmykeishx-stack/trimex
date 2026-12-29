@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import styles from "../ai.module.css";
 
 export const metadata: Metadata = {
@@ -9,10 +8,7 @@ export const metadata: Metadata = {
 
 export default function AiPrivacyPage() {
   return <main className={styles.page}>
-    <nav className={styles.nav} aria-label="Main navigation">
-      <Link className="brand" href="/" aria-label="Trimex home">TRIMEX</Link>
-      <div><Link href="/ai">Trimex AI</Link><Link href="/marketplace">Marketplace</Link><Link href="/auth">My account</Link></div>
-    </nav>
+
     <header className={styles.intro}>
       <p className={styles.eyebrow}>Trimex intelligence</p>
       <h1>Trimex AI privacy notice.</h1>

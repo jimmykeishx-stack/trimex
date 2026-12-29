@@ -77,7 +77,7 @@ export function AiAnalyzer({ onAnalysis, farms = [] }: { onAnalysis?: (analysis:
       </label>}
       <p className={styles.hint}>Trimex AI will analyze your image and any farm location you choose to include then provide insights. Trimex does not save images submitted here.</p>
       {error && <p role="alert" className={styles.error}>{error}</p>}
-      <button type="submit" className={styles.submit} disabled={!file || loading}>{loading ? "Analyzing your photo…" : "Analyze photo ↗"}</button>
+      <button type="submit" className={styles.submit} disabled={!file || loading}>{loading ? "Analyzing your photo…" : "Analyze photo"}</button>
       <p className={styles.hint}>AI can make mistakes. Use these results as guidance and consult a qualified local expert before making treatment decisions.</p>
     </form>
     <div className={styles.results} aria-live="polite" aria-busy={loading}>

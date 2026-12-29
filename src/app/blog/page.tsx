@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedPosts, journalDate, journalImage } from "@/lib/journal";
-import { JournalNav } from "./journal-nav";
 import styles from "./journal.module.css";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +15,6 @@ export const metadata: Metadata = {
 export default async function JournalPage() {
   const { data: posts, unavailable } = await getPublishedPosts();
   return <main className={styles.page}>
-    <JournalNav />
     <header className={styles.intro}><p className={styles.eyebrow}>Trimex Journal</p><h1>Stories shaping African agriculture.</h1><p>Ideas, knowledge and perspectives from across the agricultural economy.</p></header>
     <section className={styles.listing} aria-labelledby="latest-stories">
       <h2 id="latest-stories">Latest stories</h2>
@@ -29,7 +27,7 @@ export default async function JournalPage() {
             <h3><Link href={`/blog/${encodeURIComponent(post.slug)}`}>{post.headline}</Link></h3>
             <p className={styles.excerpt}>{post.excerpt}</p>
             <p className={styles.byline}>By {post.author.full_name} · {post.author.professional_title}</p>
-            <Link className={styles.read} href={`/blog/${encodeURIComponent(post.slug)}`}>Read story ↗</Link>
+            <Link className={styles.read} href={`/blog/${encodeURIComponent(post.slug)}`}>Read story</Link>
           </div>
         </article>;
       })}</div>}

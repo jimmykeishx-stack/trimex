@@ -110,10 +110,10 @@ export default function JournalAdminPage() {
   }
 
   const selectedAuthor = authors.find((item) => item.id === post.author_id);
-  if (checking || !allowed) return <main className="adminProducts"><nav className="shopNav"><Link className="brand" href="/">TRIMEX <small>INC.</small></Link><Link href="/auth">Account</Link></nav><div className="adminAccess"><p className="eyebrow">Journal administration</p><h1>Journal manager</h1><p role="status">{checking ? "Checking access…" : message}</p>{!checking && <Link className="button dark" href="/auth">Sign in ↗</Link>}</div></main>;
+  if (checking || !allowed) return <main className="adminProducts"><nav className="shopNav"><Link className="brand" href="/">TRIMEX <small>INC.</small></Link><Link href="/auth">Account</Link></nav><div className="adminAccess"><p className="eyebrow">Journal administration</p><h1>Journal manager</h1><p role="status">{checking ? "Checking access…" : message}</p>{!checking && <Link className="button dark" href="/auth">Sign in</Link>}</div></main>;
 
   return <main className="adminProducts">
-    <nav className="shopNav"><Link className="brand" href="/">TRIMEX <small>INC.</small></Link><div><Link href="/admin/products">Products</Link><Link href="/admin/journal">Journal</Link></div><Link className="navButton darkNav" href="/blog">View journal ↗</Link></nav>
+    <nav className="shopNav"><Link className="brand" href="/">TRIMEX <small>INC.</small></Link><div><Link href="/admin/products">Products</Link><Link href="/admin/journal">Journal</Link></div><Link className="navButton darkNav" href="/blog">View journal</Link></nav>
     <header><p className="eyebrow">Journal administration</p><h1>Tell the stories that matter.</h1><p>Manage authors and articles, preview drafts, and publish when they are ready.</p></header>
     <div className={styles.content}>
       {message && <p className={styles.message} role="status">{message}</p>}

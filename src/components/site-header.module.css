@@ -1,0 +1,55 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: #fafaf7;
+  color: #12372a;
+  border-bottom: 1px solid #d9e2d9;
+  box-shadow: 0 2px 10px #102f1d0b;
+}
+
+.inner {
+  width: min(1400px, calc(100% - 64px));
+  min-height: 78px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo { display: flex; align-items: center; flex: 0 0 auto; width: 150px; }
+.logo img { display: block; width: 100%; height: auto; }
+.desktopNav { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.7vw, 26px); flex: 1; width: auto; height: auto; margin: 0; border: 0; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.desktopNav a:hover, .menu a:hover { color: #2d8051; }
+.actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.cartLink { display: inline-flex; align-items: center; min-height: 42px; padding: 0 14px; border: 1px solid #b9cabc; border-radius: 9999px; color: #12372a; font-size: 12px; font-weight: 700; }
+.account { display: inline-flex; justify-content: center; align-items: center; min-height: 42px; padding: 0 20px; background: #12372a; color: #fff; border-radius: 9999px; font-size: 12px; font-weight: 700; }
+.account:hover { background: #285642; }
+.menuButton { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 42px; height: 42px; padding: 10px; border: 1px solid #c6d3c8; border-radius: 50%; background: transparent; cursor: pointer; }
+.menuButton span { display: block; width: 20px; height: 2px; background: #12372a; }
+.menu { position: absolute; top: calc(100% + 5px); right: max(20px, calc((100% - 1400px) / 2)); z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; width: min(440px, calc(100% - 40px)); max-height: calc(100vh - 100px); overflow-y: auto; margin: 0; padding: 12px; border: 1px solid #d9e2d9; border-radius: 12px; background: #fafaf7; box-shadow: 0 14px 30px #102f1d1c; height: auto; }
+.menu a { display: block; padding: 12px; font-size: 13px; font-weight: 600; }
+.mobileLinks { display: none; }
+.cartSlot:empty { display: none; }
+.cartSlot :global(.cart) { display: inline-flex; align-items: center; min-height: 42px; border: 1px solid #b9cabc; border-radius: 9999px; background: transparent; color: #12372a; padding: 0 14px; cursor: pointer; }
+.cartSlot :global(.cart span) { color: #28734b; }
+.header a:focus-visible, .header button:focus-visible { outline: 3px solid #5d9d70; outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .inner { width: calc(100% - 40px); min-height: 72px; }
+  .desktopNav { display: none; }
+  .mobileLinks { display: contents; }
+}
+
+@media (max-width: 480px) {
+  .inner { width: calc(100% - 24px); gap: 6px; min-height: 68px; }
+  .logo { width: 102px; }
+  .actions { gap: 6px; }
+  .account { padding: 0 14px; min-height: 40px; }
+  .cartLink { min-height: 40px; padding: 0 9px; }
+  .menuButton { width: 40px; height: 40px; }
+  .cartSlot :global(.cart) { min-height: 40px; padding: 0 9px; font-size: 9px; }
+  .cartSlot :global(.cart span) { margin-left: 5px; }
+  .menu { right: 12px; width: calc(100% - 24px); }
+}

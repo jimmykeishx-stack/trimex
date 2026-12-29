@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublishedPost, journalDate, journalImage } from "@/lib/journal";
-import { JournalNav } from "../journal-nav";
 import styles from "../journal.module.css";
 
 export const dynamic = "force-dynamic";
@@ -28,16 +27,14 @@ export default async function JournalArticle({ params }: Props) {
   const { slug } = await params;
   const { data: post, unavailable } = await getPublishedPost(slug);
   if (unavailable) return <main className={styles.page}>
-    <JournalNav />
-    <section className={styles.article}><h1>Journal temporarily unavailable.</h1><p className={styles.dek}>Please try again later.</p><Link href="/blog" className={styles.back}>← All stories</Link></section>
+    <section className={styles.article}><h1>Journal temporarily unavailable.</h1><p className={styles.dek}>Please try again later.</p><Link href="/blog" className={styles.back}>All stories</Link></section>
   </main>;
   if (!post) notFound();
   const cover = journalImage(post.cover_image_url);
   const authorPhoto = journalImage(post.author.photo_url);
   return <main className={styles.page}>
-    <JournalNav />
     <article className={styles.article}>
-      <Link href="/blog" className={styles.back}>← All stories</Link>
+      <Link href="/blog" className={styles.back}>All stories</Link>
       <p className={styles.eyebrow}>Trimex Journal</p>
       <h1>{post.headline}</h1>
       <p className={styles.byline}>By {post.author.full_name} · {post.author.professional_title}</p>
